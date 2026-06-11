@@ -1,79 +1,52 @@
 # Memexis
 
- A personal study and project system. The name is built from Memex (Vannevar Bush's personal knowledge device, 1945) and the -xis ending of praxis (action, practice). Memory and practice, indexed.
+A personal study and project wiki: an interlinked set of HTML pages covering curriculum the owner is learning, reference material, and hands-on practice work. The name combines Memex (Vannevar Bush's 1945 personal knowledge device) with the -xis ending of praxis.
 
-## What this is
+**This is a template repository.** Fork it to start your own wiki. The agent handles all page creation and maintenance; you direct changes through conversation.
 
-Three top-level containers, plus an archive:
+## How it works
 
-- `courses/` — long-running, evergreen topic studies. Continuously editable.
-- `projects/` — bounded work with defined deliverables. Active until shipped, then archived.
-- `resources/` — cross-cutting reference articles (patterns, techniques, lessons that generalize).
-- `archive/` — completed projects and superseded material.
+Pages are self-contained HTML files linked by three shared assets in `assets/`. There is no build step and no server requirement. Every page reads correctly in VS Code Live Preview and by opening the file directly in a browser.
 
-## Setup
-
-This repo is a template. To start your own Memexis:
-
-1. Fork it or use it as a GitHub template to create your own copy.
-2. Configure Claude to read and write your copy: follow [`docs/setup-claude-mcp-github.md`](docs/setup-claude-mcp-github.md) to set up the GitHub MCP server in Claude Desktop or Claude Code.
-
-More setup docs (Claude Code install, optional integrations) will live in `docs/` as they're added.
-
-## How to use
-
-Most work happens through an LLM agent. Two interaction modes:
-
-- **Chat (primary)**: open a Claude conversation, discuss what you want to do, and let Claude operate on the repo via tool calls or by handing tasks to Claude Code.
-- **Claude Code (secondary)**: open the repo in Claude Code for hands-on, multi-file editing during project work or larger restructures.
-
-The agent reads `CLAUDE.md` for schema, conventions, and per-workflow instructions. That file is the source of truth for how the system behaves.
-
-## Common operations
-
-- **Start a new course**: ask Claude to design a curriculum on a topic. It will web-search, propose modules and sources, and scaffold the course directory.
-- **Ingest a source**: drop a paper, article, or transcript into a course's `study/` folder and ask Claude to process it. The summary lands in `sources/`, and relevant module pages get updated.
-- **Start a project**: ask Claude to propose a project that builds on a course (or describe one yourself). Joint scoping, then Claude scaffolds `projects/<name>/`.
-- **Capture a learning**: tell Claude about a pattern or technique worth keeping. It writes a `resources/` entry and links it back to the project or course it came from.
-- **Lint pass**: ask Claude to health-check the wiki periodically. It flags stale claims, missing cross-references, study material ready for promotion, and contradictions.
-
-## Reading the wiki
-
-Any markdown viewer works. Suggestions:
-
-- **VS Code** with markdown preview for everyday reading and ripgrep-based search.
-- **Obsidian** pointed at the repo as a read-only viewer if you want backlink and graph features (optional).
-- **MkDocs Material** or similar if you ever want a rendered, browsable site.
+The wiki is maintained entirely by an agent. `CLAUDE.md` contains the authoritative conventions — page types, metadata schema, component markup, and workflows. `STYLE.md` is the prose style guide. The agent reads both before writing any content.
 
 ## Repository layout
 
-See `CLAUDE.md` for the full spec. At a glance:
+| Path | Holds |
+|------|-------|
+| `courses/` | Curriculum. Each course is a folder with a README and module subfolders. |
+| `notes/` | Standalone referenceable notes, organized by topic. |
+| `resources/` | Canonical reference articles, organized by topic. |
+| `projects/` | Portfolio projects, each with a README, subproject pages, and a dashboard. |
+| `sources/` | Raw ingested material (papers, articles, transcripts), stored as markdown. |
+| `archive/` | Retired content, kept for reference. |
+| `assets/` | The three shared files: `base.css`, `prism-vellum.css`, `memexis.js`. |
+| `templates/` | One HTML template per page type. |
+| `index.html` | Wiki landing page. |
+| `CLAUDE.md` | Agent instructions and conventions. |
+| `STYLE.md` | Prose style guide. |
+| `log.md` | Agent working log. Not a published page. |
 
-```
-courses/<course-id>/                # course-level README and modules
-    README.md                       # course overview, syllabus
-    log.md                          # course-level events log
-    NN-<module-slug>/               # one directory per module
-        README.md                   # canonical module page
-        study/                      # raw study material (LLM working drafts)
-        exercises.md                # optional exercises
-projects/<project-id>/
-    README.md                       # scope, goals, status
-    plan.md                         # phased plan
-    log.md                          # build log
-    learnings.md                    # distilled findings
-    references.md                   # links to courses, resources, sources
-resources/
-    README.md                       # top-level resources index
-    <category>/                     # python, sql, ai-engineering, etc.
-        README.md                   # category index
-        <entry>.md                  # individual resource articles
-sources/
-    <year>/<source-slug>.md         # ingested source summaries
-archive/
-    projects/<project-id>/          # completed or abandoned projects
-dashboards/                         # LLM-generated views (active projects, review queue, etc.)
-templates/                          # page templates for each type
-log.md                              # global event log
-CLAUDE.md                           # agent instructions and schema
-```
+## Getting started
+
+1. Fork this repository.
+2. Open `index.html` in VS Code with Live Preview to browse the wiki.
+3. Tell the agent what you want to learn or build. It will create the pages.
+
+See `docs/setup-claude-mcp-github.md` for connecting the agent to GitHub via MCP so it can open pull requests directly.
+
+## Page types
+
+Nine HTML page types, each with a template in `templates/`:
+
+| Type | Purpose |
+|------|---------|
+| `course` | Course landing page |
+| `module` | Module landing page |
+| `study-note` | A unit of curriculum learning |
+| `exercise` | A module's practice problem set |
+| `note` | A standalone referenceable note |
+| `resource` | A canonical reference article |
+| `project` | A portfolio project landing page |
+| `subproject` | One build step of a project |
+| `project-dashboard` | A project's progress tracker |

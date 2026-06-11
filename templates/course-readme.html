@@ -1,0 +1,107 @@
+<!--
+memexis:
+  type: course
+  related:
+    - {{RELATED_PATH}}        # sibling courses, connected resources; repeat as needed
+  sources: []
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{COURSE_NAME}}</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/prism-vellum.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<!-- Canonical location: courses/{course}/README.html. The ../../ asset paths
+     assume that depth; adjust the ../ count if the page lives elsewhere. -->
+<article class="page">
+
+<nav class="breadcrumb">
+  <a href="../../index.html">Memexis</a>
+  <span class="breadcrumb-sep">/</span>
+  <span class="current">{{COURSE_NAME}}</span>
+</nav>
+
+<div class="page-eyebrow">Course</div>
+
+<h1>{{COURSE_NAME}}</h1>
+
+<div class="meta-strip">
+  <span>{{N}} modules</span>
+  <span>~{{N}} hours read total</span>
+  <span>Updated {{YYYY-MM-DD}}</span>
+</div>
+
+<p>{{LEDE: what the course teaches and the trajectory it follows.}}</p>
+
+<h2 id="overview" class="unnumbered">Overview</h2>
+<p>{{What the learner should be able to do by the end.}}</p>
+<ul>
+  <li>{{Outcome — repeat per outcome}}</li>
+</ul>
+
+<h2 id="modules" class="unnumbered">Modules</h2>
+<div class="note-cards">
+  <!-- Repeat one .note-card per module, in course order. -->
+  <a href="{{MODULE_PATH}}" class="note-card">
+    <span class="note-number">01</span>
+    <div class="note-content">
+      <span class="note-title">{{Module name}}</span>
+      <span class="note-desc">{{One or two sentences on what the module covers.}}</span>
+    </div>
+  </a>
+</div>
+
+<h2 id="prerequisites" class="unnumbered">Prerequisites</h2>
+<p>{{What to know before starting. Link prerequisite courses/modules with
+   data-preview-type / data-preview-title / data-preview-desc attributes.}}</p>
+
+<h2 id="drawn-from" class="unnumbered">Drawn from</h2>
+<p>{{Bibliographic lineage: books, courses, papers that shaped the curriculum.}}</p>
+<ul>
+  <li>{{Work}}. {{What it contributed.}}</li>
+</ul>
+
+<!-- OPTIONAL section: "Where this leads" — downstream courses or applications.
+<h2 id="where-this-leads" class="unnumbered">Where this leads</h2>
+<p>{{...}}</p>
+-->
+
+<div class="tags">
+  <a href="#" class="tag">{{tag}}</a>
+</div>
+
+<aside class="see-also">
+  <h3>See also</h3>
+  <ul>
+    <li><a href="#" data-preview-type="{{Type}}" data-preview-title="{{Title}}" data-preview-desc="{{Description}}">{{Link text}}</a></li>
+  </ul>
+</aside>
+
+</article>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script>
+  Prism.plugins.autoloader.languages_path = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/';
+  Prism.highlightAll();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true}
+    ],
+    throwOnError: false
+  });"></script>
+<script src="../../assets/memexis.js"></script>
+
+</body>
+</html>
