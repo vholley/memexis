@@ -20,25 +20,25 @@ These patterns never appear in finished prose. The rule admits no exceptions.
 
 **Em-dashes (—).** Replace with a period, comma, parentheses, or colon depending on the sentence. If the sentence feels like it wants an em-dash, restructure it.
 
-*Bad.* "The argument is flawed — and seriously so."  
-*Good.* "The argument is flawed, and seriously so." / "The argument is flawed. Seriously so."
+*Bad.* "This is a design flaw — and a serious one."  
+*Good.* "This is a design flaw, and a serious one." / "This is a design flaw. A serious one."
 
 **Dramatic countdowns.** Don't negate two or more things to build to a point. State the point directly.
 
-*Bad.* "Not luck. Not coincidence. A pattern."  
-*Good.* "A pattern."
+*Bad.* "Not a bug. Not a feature. A design flaw."  
+*Good.* "A design flaw."
 
 **Self-posed rhetorical questions.** Don't pose a question and immediately answer it.
 
-*Bad.* "Why does this matter? Because the conclusion changes when the assumption changes."  
+*Bad.* "Why does this matter? Because the data shifts every quarter."  
 *Bad.* "The result? Catastrophic."  
-*Good.* "This matters because the conclusion changes when the assumption changes."  
+*Good.* "This matters because the data shifts every quarter."  
 *Good.* "The result is catastrophic."
 
 **Pompous copulas.** Don't replace "is" with "serves as", "stands as", "marks", or "represents" to add weight. Repetition of "is" is preferable.
 
-*Bad.* "This serves as a turning point in the argument."  
-*Good.* "This is a turning point in the argument."
+*Bad.* "This serves as a turning point in the curriculum."  
+*Good.* "This is a turning point in the curriculum."
 
 ## 3. Filler-vs-information patterns
 
@@ -46,10 +46,10 @@ These patterns are common in LLM output and sometimes in human writing. They're 
 
 **Negative parallelism.** Don't negate a weaker claim to set up a stronger one when "not X" is just rhetorical setup. The "not X" half should carry information the reader needs; if it doesn't, drop it and state the strong claim directly.
 
-*Bad.* "This isn't a coincidence, it's a pattern."  
-*Good.* "This is a pattern."
+*Bad.* "This isn't a bug, it's a design flaw."  
+*Good.* "This is a design flaw."
 
-*When acceptable.* When both halves carry information. "A study note is a working document, not a polished reference" passes: the reader learns both that the page is in progress and that it isn't the canonical version (which is what they might assume from "note"). The test: drop the negated half. Is the sentence weaker? If yes, keep the original. If no, the negation was filler.
+*When acceptable.* When both halves carry information. "uv pip is a compatibility shim, not the recommended interface for projects" passes: the reader learns both that it works (compatibility shim) and that it isn't the right default. The test: drop the negated half. Is the sentence weaker? If yes, keep the original. If no, the negation was filler.
 
 **Triads with repeated possessives or words.** Three parallel clauses with identical openings ("its own X, its own Y, its own Z") read as rhetorical drumbeat. Either trim the repetition or break the triad into a single phrase with a shared opening.
 
@@ -60,61 +60,61 @@ These patterns are common in LLM output and sometimes in human writing. They're 
 
 **Forced parallel structure.** A sentence with X, Y, Z parallel form where the items don't share a category. The grammatical shape ("A is M, B is N, and C did P") signals "here are three related points," and the reader notices when the points aren't related.
 
-*Bad.* "The course is called Statistics, the syllabus calls it Statistics, and Smith teaches it."  
-*Good.* "Smith teaches the course, called Statistics."
+*Bad.* "The binary name is `uv`, the project name is `uv`, and Astral the company makes it."  
+*Good.* "uv is the binary and project name, made by Astral."
 
 The test: do the parallel clauses share their subject's relationship to the broader topic, or any other unifying frame? If not, the parallel is decorative. Related to triads (above) but broader: triads catch the repetition pattern; this catches the category mismatch that the grammatical shape papers over.
 
 **Colon-as-drama.** A colon followed by a punchy phrase often replaces a more direct sentence. The colon-as-label form ("The principle:" introducing the actual principle) is fine; the colon-as-drama form (a colon used to set up a punchline) is not.
 
-*Bad.* "The argument is comprehensive: every claim supported, every counter addressed, every assumption defended."  
-*Good.* "The argument supports every claim, addresses every counter, and defends every assumption."
+*Bad.* "uv.lock is comprehensive: every transitive dependency, every supported platform, every supported Python version."  
+*Good.* "uv.lock records every transitive dependency, across every supported platform and Python version."
 
 *When acceptable.* When the colon labels the content that follows ("The pattern:", "The rationale:") and the content is substantive. Not when the colon sets up a one-line punchline.
 
-**List-rhythm where prose would flow better.** Three or more short clauses in a row with the same shape ("X is sourced; Y is sourced; Z is sourced") read as recitation. Combine into a single prose sentence.
+**List-rhythm where prose would flow better.** Three or more short clauses in a row with the same shape ("X is typed; Y is typed; Z is typed") read as recitation. Combine into a single prose sentence.
 
-*Bad.* "The introduction is sourced; the body is sourced; the conclusion is sourced."  
-*Good.* "The introduction, body, and conclusion are all sourced."
+*Bad.* "Structured outputs are typed; tool schemas are typed; agent state machines are typed."  
+*Good.* "Structured outputs are typed, as are tool schemas and agent state machines."
 
-*When acceptable.* When the parallelism captures a structural point the reader needs to see preserved (e.g. parallel cases in a definition, parallel steps in a procedure). Less acceptable in expository prose.
+*When acceptable.* When the parallelism captures a structural point the reader needs to see preserved (parallel API methods, parallel CLI commands). Less acceptable in expository prose.
 
 **Tagline summaries.** Don't summarize a topic in marketing cadence. Two related sub-patterns, often co-occurring:
 
 - **Tagline preamble.** "The one-line summary:", "In a sentence:", "TL;DR:", "Quick take:" used to introduce a one-line summary at the head of a note or section. Open with the substance; the reader doesn't need a labeled preamble before the explanation begins. Notes are not pitches.
-- **Fragment-list expansion.** A sentence made of comma-separated noun phrases without verbs ("Robust methodology, large sample, control group, pre-registered, replicated"). The cadence reads as a sales bullet list dressed up as prose. Convert to full prose clauses with verbs, or extract into a real bulleted list if the content is genuinely list-shaped.
+- **Fragment-list expansion.** A sentence made of comma-separated noun phrases without verbs ("Plain functions, plain assertions, dependency injection via fixtures, no boilerplate, fast feedback"). The cadence reads as a sales bullet list dressed up as prose. Convert to full prose clauses with verbs, or extract into a real bulleted list if the content is genuinely list-shaped.
 
-*Bad.* "The one-line summary: this is the study that settled the debate. Robust methodology, large sample, control group, pre-registered, replicated."  
-*Good.* "This study settled the debate. The methodology is robust, the sample is large, a control group is in place, the analysis was pre-registered, and the result has been replicated."
+*Bad.* "The one-line summary: pytest is what unittest should have been. Plain functions, plain assertions, dependency injection via fixtures, no boilerplate, fast feedback."  
+*Good.* "pytest replaces unittest's class-based design. Tests are plain functions, assertions use `assert` statements rather than method calls, fixtures provide dependency injection, and the result is less boilerplate with faster feedback."
 
 The test for the fragment-list half: read the sentence aloud and ask whether it stands as a sentence on its own. A noun-phrase list joined by commas is not a sentence; it's a list pretending to be one.
 
 **Multicolon cadence.** Three-beat structures used regardless of whether the content has three parts. "Faster, cheaper, better." "Strategy, execution, outcomes." The cadence borrows the rhetorical force of the rule-of-three; the content rarely earns it. If the topic has three genuine parts, list them; otherwise drop the cadence and state the substance. Related to but distinct from Tagline summaries above: Tagline summaries catches the marketing-summary form (a labeled tagline plus a fragment list); Multicolon cadence catches the three-beat rhythm even outside that form.
 
-*Bad.* "The new method is faster, cheaper, better."  
-*Good.* "The new method reduces compute cost by 40% and runs in roughly half the wall-clock time, with the same accuracy on the held-out set."
+*Bad.* "uv is faster, cheaper, better."  
+*Good.* "uv installs packages in roughly 1/20th the time of pip on cold caches, and consolidates virtualenv, package manager, and Python version management into one tool."
 
 **Crescendo construction.** Sentences ordered short-to-long for sonic effect, often with a "but" or "and" pivot near the end that promises a payoff. The shape draws attention to the rhythm rather than the content. Order sentences by logical sequence, not by length.
 
-*Bad.* "The model is trained. It is trained on a large dataset. It is trained on a large, diverse dataset. But it still fails on out-of-distribution inputs."  
-*Good.* "The model is trained on a large and diverse dataset, but it still fails on out-of-distribution inputs."
+*Bad.* "ruff runs. It runs fast. It runs on every Python codebase. But it cannot replace the type checker."  
+*Good.* "ruff replaces flake8, isort, and several other linters, but not the type checker."
 
 **Foreshadowed payoff phrases.** "And that changes everything.", "Here's where it gets interesting.", "But there's a catch." These flag a coming insight before delivering it and usually overpromise. State the insight directly; if the surrounding prose doesn't already mark it as significant, the foreshadow won't fix it.
 
-*Bad.* "But here's where it gets interesting: the result held across both groups."  
-*Good.* "The result held across both groups."
+*Bad.* "But here's where it gets interesting: ruff also enforces import sorting, replacing isort."  
+*Good.* "ruff also enforces import sorting, replacing isort."
 
 **Surface-pattern openers.** Several sentence openers introduce dramatic weight without earning it. State the substance directly.
 
 The flagged openers: "Not just...", "It's not that...", "What's interesting is...", "What's striking is...", "Here's the thing...", "The key insight is...", "It turns out that...", "It's worth noting that...", "The truth is...", "The reality is...", "What's more...".
 
-*Bad.* "What's interesting is that the policy was reversed within six months."  
-*Good.* "The policy was reversed within six months."
+*Bad.* "What's interesting is that uv handles Python interpreter management."  
+*Good.* "uv handles Python interpreter management."
 
 **Concept-elevating phrases.** Avoid "fundamentally reshaping", "redefining", "transforming", "the new paradigm of", "a turning point in", "the era of X", "the revolution in Y", "the new way to Z", and similar phrases used to inflate stakes. Bare nouns "era", "revolution", "the new way" carry the same overreach. Most claims of transformation are smaller than the language suggests.
 
-*Bad.* "This finding is fundamentally reshaping the field."  
-*Good.* "This finding contradicts the dominant model of the past two decades."
+*Bad.* "ruff is fundamentally reshaping the Python tooling landscape."  
+*Good.* "ruff replaces flake8, isort, and several other tools."
 
 *When acceptable.* When the change really is at that scale and the claim is concrete. Rarely.
 
@@ -134,7 +134,7 @@ These words have legitimate technical meanings. Allowed in those contexts; avoid
 
 - **leverage**: allowed for financial leverage, leveraged buyout. Avoided as a substitute for "use".
 - **robust**: allowed for robust regression, robust to noise, robust statistics. Avoided as filler intensifier.
-- **framework**: allowed for named frameworks (e.g. Django, ISO 9001, the Standard Model). Avoided as filler ("a framework for thinking about X" usually wants "an approach to" or "a way of").
+- **framework**: allowed for named software frameworks (Django, Express), regulatory frameworks. Avoided as filler ("a framework for thinking about X" usually wants "an approach to" or "a way of").
 - **streamline**: allowed when describing actual workflow consolidation. Avoided as filler.
 
 ### Grandiose nouns
@@ -143,20 +143,20 @@ These read as filler when used metaphorically.
 
 **tapestry**, **landscape** (when metaphorical), **paradigm**, **ecosystem** (when metaphorical), **load-bearing** (when metaphorical).
 
-*Bad.* "The healthcare landscape is shifting."  
-*Good.* "Healthcare delivery is shifting."
+*Bad.* "The Python tooling landscape is shifting."  
+*Good.* "Python tooling is shifting."
 
-*Bad.* "Citations do load-bearing work in academic writing."  
-*Good.* "Citations are central to academic writing."
+*Bad.* "Types do load-bearing work in this codebase."  
+*Good.* "Types are central to the design."
 
-*When acceptable.* "ecosystem" is fine in the literal biological sense and in common phrases ("the open-source ecosystem", "the academic publishing ecosystem"); in more sweeping uses ("a transformative ecosystem of agentic AI") it's filler. "landscape" is fine when describing actual geography.
+*When acceptable.* "ecosystem" is fine in the literal biological sense and in common phrases naming a language, platform, or tool's surrounding community of libraries and tooling ("the npm ecosystem", "the Python ecosystem", "the pytest plugin ecosystem"); in more sweeping uses ("a transformative ecosystem of agentic AI") it's filler. "landscape" is fine when describing actual geography.
 
 ### Intensifier adverbs as filler
 
 **deeply, genuinely, fundamentally, remarkably, meaningfully, arguably, quietly** are normal in natural prose and add value when they convey specific meaning. They're filler when added as weight to a claim that doesn't need them.
 
 *Filler.* "This is deeply important." / "Genuinely innovative approach." / "Fundamentally reshaping the industry."  
-*Precise.* "Deeply rooted in tradition." / "Genuinely obscure." / "Fundamentally different in their underlying assumptions."
+*Precise.* "Deeply rooted in tradition." / "Genuinely obscure." / "Fundamentally different at the data layer."
 
 The test: drop the adverb. Does the sentence change in meaning, or just lose weight? If it just loses weight, the adverb was filler.
 
@@ -164,51 +164,51 @@ The test: drop the adverb. Does the sentence change in meaning, or just lose wei
 
 Verbs that imply important change without specifying what: "unlock", "empower", "elevate", "transform" (plus "harness", banned above). State the actual change rather than gesturing at it.
 
-*Bad.* "Causal inference unlocks reliable policy recommendations."  
-*Good.* "Causal inference yields effect estimates that hold under intervention, which is what reliable policy recommendations require."
+*Bad.* "Type checking unlocks safer refactors."  
+*Good.* "Type checking catches signature mismatches at the boundary between modules, which makes refactors easier to verify."
 
-*When acceptable.* When the verb has a literal technical meaning the reader needs: "elevated permissions" in a security context, "transform" in a coordinate-transform or data-pipeline context. Borrowed-from-vendor framings (e.g. "tier unlocks" when a provider literally uses that term as a status name) are tolerable but worth restructuring when possible.
+*When acceptable.* When the verb has a literal technical meaning the reader needs: "elevated permissions" in a security context, "transform" in a data-pipeline or coordinate-transform context. Borrowed-from-vendor framings ("tier unlocks" when the API provider literally uses that term as a status name) are tolerable but worth restructuring when possible.
 
 ### Concrete-sounding abstractions
 
 Compound noun phrases that borrow the texture of concrete nouns to refer to abstractions: "the unlock", "the lever", "the unfair advantage", "the moat". Use a real concrete noun or restructure the claim. Related to Invented concept labels below, which catches the broader pattern of coining compound terms; this entry catches the specific marketing-cadence variant.
 
-*Bad.* "The unlock for this team was pre-registration."  
-*Good.* "Pre-registration eliminated the analytical degrees of freedom that had previously made the team's results fragile under replication."
+*Bad.* "The unlock for this team was switching to typed Python."  
+*Good.* "Switching to typed Python eliminated the runtime-only bugs that had blocked the team's larger refactors."
 
 ### Engineered specificity
 
 Specific-sounding numbers or formulas chosen for memorability rather than accuracy: "10x", "the 80/20", "the one thing". State the actual number, distribution, or claim.
 
-*Bad.* "The new method is 10x more accurate than the baseline."  
-*Good.* "The new method reduces classification error from 12% to 3% on the held-out test set."
+*Bad.* "Pytest gives 10x the productivity of unittest."  
+*Good.* "Pytest's fixtures remove the test-class boilerplate that unittest requires; on a representative test suite, the test files are roughly 40% shorter."
 
-*When acceptable.* When the number is a real measurement, not a memorability hook. "10x more accurate" is fine if 10x is the measured ratio; "10x" used as a tagline is not.
+*When acceptable.* When the number is a real measurement, not a memorability hook. "ruff is 10x faster than flake8" is fine if 10x is the measured ratio; "10x faster" as a tagline is not.
 
 ### Epistemic hedges
 
 Don't soften claims with "may", "might", "could", "perhaps", "possibly", "somewhat", "fairly", "relatively", "typically", "generally", "often", "usually". State the claim. When uncertainty actually matters, name the condition: "X holds when Y" beats "X may hold".
 
-*Bad.* "Early intervention may improve outcomes."  
-*Good.* "Early intervention improves outcomes." (Or, with a real qualifier: "Early intervention improves outcomes for the populations Smith et al. studied.")
+*Bad.* "uv may be the right choice for new projects."  
+*Good.* "uv is the right choice for new projects." (Or, with a real qualifier: "uv is the right choice for new Python 3.10+ projects.")
 
-*Bad.* "The method is generally accurate."  
-*Good.* "The method is accurate." (Or, with a real measurement: "The method achieves 94% accuracy on the held-out set.")
+*Bad.* "ruff is generally fast."  
+*Good.* "ruff is fast." (Or, with a real measurement: "ruff completes in under a second on small codebases.")
 
 ### Editorializing modifiers
 
 "Interestingly", "notably", "importantly", "crucially", "surprisingly", "remarkably", "of course" tell the reader what to think about a fact rather than letting the fact stand. Drop them. If the surrounding prose doesn't already convey that this is critical or surprising, the modifier won't fix it.
 
-*Bad.* "Importantly, the experiment controlled for prior exposure."  
-*Good.* "The experiment controlled for prior exposure."
+*Bad.* "Importantly, uv handles Python interpreter management."  
+*Good.* "uv handles Python interpreter management."
 
 ### Vague attribution
 
 Don't write "experts argue", "observers note", "industry reports suggest" without naming the source. Either name the source or state the claim directly and own it.
 
-*Bad.* "Researchers argue that early intervention improves outcomes."  
-*Good.* "Smith et al. (2023) found early intervention improved outcomes for the trial cohort."  
-*Good.* "Early intervention improves outcomes."
+*Bad.* "Experts argue that uv will replace pip in the long run."  
+*Good.* "Astral's stated goal is for uv to replace pip in the long run."  
+*Good.* "uv is on track to replace pip in the long run."
 
 ### Invented concept labels
 
@@ -226,86 +226,86 @@ These patterns appear in LLM output and not often in natural prose. They're addi
 
 **Adjective stacking.** Three or more adjectives in a row, often with comma separators. Common in marketing prose.
 
-*Bad.* "She proposed a robust, scalable, innovative approach."  
-*Good.* "She proposed splitting the contract into three phases."
+*Bad.* "ruff is a robust, scalable, production-ready Python linter."  
+*Good.* "ruff is a Python linter."
 
 The test: do the adjectives carry independent information, or are they piled up for impressiveness? If the latter, pick one or none.
 
 **Comprehensive-list tic.** Phrases like "...and many more", "...and the list goes on", "...among others" used to suggest depth without providing it.
 
-*Bad.* "The library covers calculus, linear algebra, statistics, and many more."  
-*Good.* "The library covers calculus, linear algebra, and statistics." (And stop there if that's the list; or extend it if there's more to say.)
+*Bad.* "Python supports type hints, generics, protocols, ParamSpec, and many more."  
+*Good.* "Python supports type hints, generics, protocols, and ParamSpec." (And stop there if that's the list; or extend it if there's more to say.)
 
-*When acceptable.* In rare cases where listing every item is genuinely impractical and the point is that the list is long. State why instead of using filler. "The journal has published thousands of papers on the topic" is fine; "Smith 1991, Jones 1994, Patel 1996, and many more" is filler.
+*When acceptable.* In rare cases where listing every item is genuinely impractical and the point is that the list is long. State why instead of using filler. "Pytest has hundreds of plugins" is fine; "pytest-cov, pytest-mock, and many more" is filler.
 
 **Generic bridging phrases.** "That said,", "At the end of the day,", "When all is said and done,", "All things considered,", "What this really means is...", "At its core...", "When you strip it all away...". These are placeholders for transitions that should carry actual content; the bridge phrase pauses for emphasis without earning it.
 
-*Bad.* "That said, the strategy has flaws."  
-*Good.* "The strategy assumes constant demand, which the empirical data contradicts."
+*Bad.* "That said, ruff has its limitations."  
+*Good.* "ruff doesn't replace mypy or full type inference."
 
 The test: what does the bridging phrase contribute? If it's "I'm changing topic" or "I'm summarizing", say that more specifically.
 
 **Restating openers.** "In essence,", "In short,", "Put simply,", "To put it plainly,", "Basically,". These often introduce a restatement of something just said. The original or the restatement is redundant; pick one.
 
-*Bad.* "The argument involves many premises and a careful chain of inference. In essence, it's a logical proof."  
-*Good.* "The argument is a logical proof." (Or whichever framing was the right one.)
+*Bad.* "ruff is a Python linter that runs many checks. In essence, it's a static analyzer."  
+*Good.* "ruff is a static analyzer for Python." (Or whichever framing was the right one.)
 
 *When acceptable.* When introducing a brief summary of a long passage. Not when paraphrasing a single preceding sentence.
 
-**Audience-flattering openers.** "As any seasoned X knows,", "As you might expect,", "Anyone who's worked with X will tell you,". These flatter the reader and add nothing.
+**Audience-flattering openers.** "As any seasoned developer knows,", "As you might expect,", "Anyone who's worked with X will tell you,". These flatter the reader and add nothing.
 
-*Bad.* "As any seasoned researcher knows, sample size matters."  
-*Good.* "Sample size matters."
+*Bad.* "As any senior engineer knows, premature optimization is a problem."  
+*Good.* "Premature optimization is a problem."
 
-**Reader-experience framings.** Don't frame content around the reader's experience level. "For a senior practitioner...", "For an experienced researcher...", "For those familiar with X...", "If you're new to X...", "Beginners might find..." make assumptions the note doesn't need and that don't hold across all future readers. The agent calibrates breadth and depth for the audience; the note itself doesn't address that calibration. The default reader is knowledgeable in the topic but not necessarily an expert.
+**Reader-experience framings.** Don't frame content around the reader's experience level. "For a senior practitioner...", "For an experienced developer...", "For those familiar with X...", "If you're new to X...", "Beginners might find..." make assumptions the note doesn't need and that don't hold across all future readers. The agent calibrates breadth and depth for the audience; the note itself doesn't address that calibration. The default reader is knowledgeable in the topic but not necessarily an expert.
 
-*Bad.* "For a senior practitioner, the implication is straightforward."  
-*Good.* "The implication is straightforward."
+*Bad.* "For a senior practitioner, the analogy is npm/yarn/pnpm vs the older Node toolchain."  
+*Good.* "The analogy is npm/yarn/pnpm vs the older Node toolchain."
 
 **First-person collective intimacy.** "We all know...", "We've all been there...", "The truth nobody talks about." Manufactures in-group cohesion without delivering the implied insight. Drop the collective frame and state the claim. (The "nobody talks about" half overlaps with Section 4 False exclusivity framings.)
 
-*Bad.* "We've all run analyses that depended on a forking path."  
-*Good.* "Analyses that depend on forking paths are common and produce results that fail to replicate."
+*Bad.* "We've all written tests that depend on hidden state."  
+*Good.* "Tests that depend on hidden state are common in legacy codebases and break unpredictably under reordering."
 
-**Universalism framing.** "Whether you're a beginner or an expert,", "Whether you're doing X or Y,". These pretend to address every reader simultaneously. Pick a real audience and write for them.
+**Universalism framing.** "Whether you're a beginner or an expert,", "Whether you're building X or Y,". These pretend to address every reader simultaneously. Pick a real audience and write for them.
 
-*Bad.* "Whether you're researching a paper or organizing a project, structured notes help."  
-*Good.* "Structured notes help research and project work alike."
+*Bad.* "Whether you're maintaining a legacy codebase or starting fresh, ruff fits."  
+*Good.* "ruff fits new projects and migrations alike."
 
 **Passive academic-sounding evaluation.** "X has been shown to...", "It has been argued that...", "It is widely acknowledged that...". These hide claims behind passive voice. Either name the source or own the claim.
 
-*Bad.* "It has been argued that the new method is faster."  
-*Good.* "Researchers at MIT reported a 30% speedup; the result has not been independently replicated."
+*Bad.* "It has been argued that uv will replace pip."  
+*Good.* "Astral's position is that uv replaces pip; the broader community has not consolidated."
 
-**Comparative scaffolding without specifics.** "Faster than ever", "more accurate than ever", "the best yet". These claim improvement without saying what improved.
+**Comparative scaffolding without specifics.** "Faster than ever", "more powerful than ever", "the best yet". These claim improvement without saying what improved.
 
-*Bad.* "The model is more accurate than ever."  
-*Good.* "The model achieves 94% accuracy on the benchmark, up from 87% the previous year."
+*Bad.* "uv is faster than ever."  
+*Good.* "uv 0.5 cut cold install time by 30% relative to 0.4."
 
 *When acceptable.* In casual contexts where the imprecision is fine. In technical writing, replace with the specific.
 
-**Faux-conversational interjections.** "And here's the kicker:", "But wait, there's more.", "Plot twist:". These import a casual-blog register into prose where it doesn't belong.
+**Faux-conversational interjections.** "And here's the kicker:", "But wait, there's more.", "Plot twist:". These import a casual-blog register into technical prose where it doesn't belong.
 
-*Bad.* "And here's the kicker: the experiment worked the first time."  
-*Good.* "The experiment worked the first time."
+*Bad.* "And here's the kicker: uv also handles Python versions."  
+*Good.* "uv also handles Python versions."
 
 **Topic-of-sentence padding.** "When it comes to X,", "In terms of Y,", "Speaking of Z,". These add words without adding meaning.
 
-*Bad.* "When it comes to citations, the article is well-sourced."  
-*Good.* "The article is well-sourced."
+*Bad.* "When it comes to performance, uv is fast."  
+*Good.* "uv is fast."
 
 **Process narration in finished prose.** "Let me unpack this", "Let me walk you through", "Let's dive in". These narrate the writing rather than carrying it.
 
-*Bad.* "Let me walk you through how this argument fits together."  
-*Good.* "The argument rests on three premises and one inference rule, in this order: ..."
+*Bad.* "Let me walk you through how ruff handles imports."  
+*Good.* "ruff sorts imports using the rules in the `I` family."
 
 **Hedging where a specific condition would carry information.** "Somehow", "if you happen to", "unless you have a specific reason to do otherwise", "in certain cases". These are placeholders for the actual scenario or condition the reader needs to know.
 
-*Bad.* "If you somehow encounter both editions, cite the newer one."  
-*Good.* "If a library has both the 1992 first edition and the 2018 revision, cite the 2018 revision; the author changed key claims in chapter 4."
+*Bad.* "If you somehow have both, the standalone binary is what your shell finds first."  
+*Good.* "If `pip install uv` was run after the standalone installer, the standalone binary is what your shell finds first."
 
-*Bad.* "Use the standard citation format unless you have a specific reason to do otherwise."  
-*Good.* "Use the standard citation format. The documented exceptions are archival sources without page numbers and personal communications."
+*Bad.* "Stick with the standalone binary unless you have a specific reason to do otherwise."  
+*Good.* "Stick with the standalone binary. The exception is environments that lock the installer to pip, where `pip install uv` is the only available path."
 
 The test: can the reader act on the advice without knowing what the placeholder hides? If not, name the condition.
 
@@ -319,12 +319,12 @@ The test: if you removed a sentence, would the reader have lost information? If 
 
 **Closing-line lift.** Paragraphs or sentences ending on a deliberately weighted final clause, often set off on its own line, meant to feel like a takeaway. Drop the weighted closer. If the paragraph's actual content is the takeaway, the lift adds nothing; if it isn't, the lift overstates. Often co-occurs with Foreshadowed payoff phrases (Section 3) in the same paragraph.
 
-*Bad.* "Pre-registration eliminated the analytical degrees of freedom that previously made replication fragile. And that changes how analyses are designed."  
-*Good.* "Pre-registration eliminated the analytical degrees of freedom that previously made replication fragile."
+*Bad.* "pytest replaces unittest's class-based design with plain functions and dependency injection through fixtures. And that changes the way you write tests."  
+*Good.* "pytest replaces unittest's class-based design with plain functions and dependency injection through fixtures."
 
-**Specific over abstract.** Name the thing rather than reaching for a generic noun. "The course's first module" is more specific than "the curriculum". "The Smith 2023 paper" is more specific than "the literature".
+**Specific over abstract.** Name the thing rather than reaching for a generic noun. "The dependency resolver" is more specific than "the framework". "The OpenTelemetry GenAI conventions" is more specific than "the observability system".
 
-When you find yourself writing "ecosystem", "framework", "approach", "system", or "landscape", check whether you can name the actual thing.
+When you find yourself writing "framework", "approach", "system", or "landscape", check whether you can name the actual thing. ("ecosystem" naming a language or platform's tooling community is acceptable per Section 4.)
 
 **Prose first; lists for genuinely list-shaped content.** Lists are for steps, structured comparisons, exercises, and items that share a category and have similar weight. Don't use lists as a default for any multi-part answer. Don't use lists as visual texture.
 
@@ -336,11 +336,11 @@ A reasonable test: read the would-be list as a single prose sentence ("X, Y, and
 
 *Bad.*
 
-> **The journal has a paywall.** Most articles require a subscription.
+> **The binary name is `uv` and Astral makes it.** Astral also makes ruff and ty.
 >
-> **Citations follow APA style.** Author-date format with a reference list at the end.
+> **uv has its own cache.** It lives at `~/.cache/uv` on Linux/macOS, `%LOCALAPPDATA%\uv\cache` on Windows.
 >
-> **The journal's editor is K. Nguyen.** She has held the position since 2019.
+> **`pip install uv` and `uv` are different installations.** If they coexist, the standalone binary is what the shell finds first.
 
 *Good.* Either group the items into real subsections with headers, integrate them into prose with their natural connections, or accept that the section is a loose endnote and drop the structural pretense.
 
@@ -348,7 +348,7 @@ The test: strip the bold off and read the section as prose. If it holds together
 
 **Headers used sparingly.** Use headers when a section is long enough that a reader will want to navigate to it. Don't use headers to break up short prose. Two-paragraph "sections" with their own header read as fragments.
 
-**Dates and version numbers in sources, not body text.** "Modern operating systems support virtual memory" in body text; "Linux 2.4+, Windows NT 4+" in sources. Inline dates ("as of April 2026", "in 2026") date the page in a way that requires future maintenance.
+**Dates and version numbers in sources, not body text.** "Modern Python supports X" in body text; "PEP 695, Python 3.12+" in sources. Inline dates ("as of April 2026", "in 2026") date the page in a way that requires future maintenance.
 
 **Sentence case in headings.** "Type checking in Python", not "Type Checking in Python".
 

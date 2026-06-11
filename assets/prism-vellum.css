@@ -1,0 +1,87 @@
+/* =============================================================================
+   Memexis Prism theme — maps Prism token classes to the Memexis code palette.
+   Only styles .token.* classes; pre/code base styling stays in base.css.
+   ============================================================================= */
+
+code[class*="language-"],
+pre[class*="language-"] {
+  color: var(--surface-data-fg);
+  font-family: var(--font-mono);
+  text-shadow: none;
+  word-spacing: normal;
+  tab-size: 4;
+  hyphens: none;
+}
+
+/* Comments and metadata-like content */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+/* Strings and string-like values */
+.token.string,
+.token.char,
+.token.inserted,
+.token.attr-value,
+.token.url {
+  color: var(--code-string);
+}
+
+/* Numbers, booleans, constants */
+.token.number,
+.token.boolean,
+.token.constant,
+.token.symbol {
+  color: var(--code-number);
+}
+
+/* Function names and class-name references */
+.token.function,
+.token.class-name {
+  color: var(--code-function);
+}
+
+/* Builtins, types, tags, properties, selectors */
+.token.builtin,
+.token.tag,
+.token.property,
+.token.selector,
+.token.attr-name {
+  color: var(--code-class);
+}
+
+/* Keywords and at-rules */
+.token.keyword,
+.token.atrule,
+.token.important {
+  color: var(--code-keyword);
+  font-weight: 500;
+}
+
+/* Operators and punctuation */
+.token.operator,
+.token.entity,
+.token.punctuation {
+  color: var(--code-operator);
+}
+
+/* Regex and deleted code */
+.token.regex,
+.token.deleted {
+  color: var(--code-class);
+}
+
+/* Variables fall back to default code color */
+.token.variable {
+  color: var(--surface-data-fg);
+}
+
+/* Inline emphasis tokens */
+.token.bold { font-weight: 500; }
+.token.italic { font-style: italic; }
+.token.namespace { opacity: 0.7; }
+.token.entity { cursor: help; }

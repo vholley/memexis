@@ -1,0 +1,85 @@
+<!--
+  Memexis entrypoint. Lives at the repo root as the wiki's landing page.
+  Not one of the nine canonical page types in CLAUDE.md; the typed-page
+  lint rules (metadata block, section numbering, page-nav) do not apply
+  here. Linked from every page's "Memexis" breadcrumb crumb.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memexis</title>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/prism-vellum.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<article class="page">
+
+<nav class="breadcrumb">
+  <span class="current">Memexis</span>
+</nav>
+
+<div class="page-eyebrow">Wiki</div>
+
+<h1>Memexis</h1>
+
+<div class="meta-strip">
+  <span>Updated {{YYYY-MM-DD}}</span>
+</div>
+
+<p>A personal study and project wiki: an interlinked set of HTML pages covering curriculum the owner is learning, reference material, and hands-on practice work. The name combines Memex (Vannevar Bush's 1945 personal knowledge device) with the -xis ending of praxis.</p>
+
+<p>The repository is maintained by an agent. The owner directs changes through conversation; the agent writes the files. Conventions in <code>CLAUDE.md</code> are the only thing keeping the wiki consistent.</p>
+
+<h2 id="courses" class="unnumbered">Courses</h2>
+<p>Long-running curriculum. Each course has a README and module subfolders; each module holds study notes, an exercise set, and a <code>code/</code> folder for per-exercise practice code.</p>
+<p><em>No courses yet. Entries will appear here as they are created.</em></p>
+
+<h2 id="notes" class="unnumbered">Notes</h2>
+<p>Standalone referenceable notes, organized by topic. A note is a standalone observation, not bound to a course's structured path.</p>
+<p><em>No notes yet. The directory exists; entries will appear here as they are written.</em></p>
+
+<h2 id="resources" class="unnumbered">Resources</h2>
+<p>Canonical reference articles, organized by topic. When study material on a topic stabilizes, it can be promoted into a resource.</p>
+<p><em>No resources yet. The directory exists; entries will appear here as they are written.</em></p>
+
+<h2 id="projects" class="unnumbered">Projects</h2>
+<p>Portfolio projects. Each is a folder with a README, subproject pages, and a dashboard. Project build code lives in a separate deliverable repository, not in the wiki.</p>
+<p><em>No projects yet. Entries will appear here as they are scaffolded.</em></p>
+
+<h2 id="reading" class="unnumbered">Reading the wiki</h2>
+<p>Every page is a self-contained HTML file that links three shared assets in <code>assets/</code>. There is no build step and no server requirement.</p>
+<ul>
+  <li><strong>VS Code Live Preview</strong>: open any HTML file and press the preview shortcut. Renders with hover preview cards, sortable tables, tabbed code, and KaTeX math working end-to-end.</li>
+  <li><strong>Browser, directly</strong>: open the HTML file via <code>file://</code>. Same rendering, no editor required.</li>
+</ul>
+
+<h2 id="maintenance" class="unnumbered">Maintenance</h2>
+<p>Page creation, updates, and lint passes go through the agent per the workflows in <a href="CLAUDE.md"><code>CLAUDE.md</code></a>. The agent copies a template from <code>templates/</code>, fills the placeholders, and saves at the canonical path. The three shared assets in <code>assets/</code> are uniform across the wiki; they are not duplicated or overridden per page.</p>
+<p>The prose style guide is <a href="STYLE.md"><code>STYLE.md</code></a>. The agent's working log is <code>log.md</code>.</p>
+
+</article>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script>
+  Prism.plugins.autoloader.languages_path = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/';
+  Prism.highlightAll();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\(', right: '\)', display: false},
+      {left: '\[', right: '\]', display: true}
+    ],
+    throwOnError: false
+  });"></script>
+<script src="assets/memexis.js"></script>
+
+</body>
+</html>

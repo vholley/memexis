@@ -1,0 +1,112 @@
+<!--
+memexis:
+  type: exercise
+  related:
+    - ./README                  # parent module
+    - {{RELATED_PATH}}           # study notes these exercises practice
+  sources: []
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{MODULE_NAME}} exercises</title>
+  <link rel="stylesheet" href="../../../assets/base.css">
+  <link rel="stylesheet" href="../../../assets/prism-vellum.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<!-- Canonical location: courses/{course}/{module}/exercises.html. The ../../../
+     asset paths assume that depth; adjust the ../ count if it lives elsewhere.
+     For component markup see the Components section of CLAUDE.md. -->
+<article class="page">
+
+<nav class="breadcrumb">
+  <a href="../../../index.html">Memexis</a>
+  <span class="breadcrumb-sep">/</span>
+  <a href="{{COURSE_PATH}}">{{COURSE_NAME}}</a>
+  <span class="breadcrumb-sep">/</span>
+  <a href="README.html">{{MODULE_NAME}}</a>
+  <span class="breadcrumb-sep">/</span>
+  <span class="current">Exercises</span>
+</nav>
+
+<div class="page-eyebrow">Exercises · {{COURSE_NAME}}</div>
+
+<h1>{{MODULE_NAME}} exercises</h1>
+
+<div class="meta-strip">
+  <span>{{N}} exercises</span>
+  <span>Updated {{YYYY-MM-DD}}</span>
+</div>
+
+<p>{{LEDE: what these exercises practice and how to approach the set.}}</p>
+
+<!-- All h2 sections are unnumbered. Each exercise is an h3; the exercise number
+     lives in the heading text. Every h2 and h3 needs a kebab-case id. -->
+
+<!-- OPTIONAL setup task — include only if the module has one larger build task
+     that precedes the exercises (the pre-work sandbox, for example).
+<h2 id="setup-task" class="unnumbered">Setup task: {{short name}}</h2>
+<p>{{The deliverable and why it matters.}}</p>
+<h3 id="spec">Spec</h3>
+<p>{{What to build.}}</p>
+<h3 id="verification">Verification</h3>
+<p>{{How to confirm it works.}}</p>
+-->
+
+<h2 id="exercises" class="unnumbered">Exercises</h2>
+
+<!-- Repeat one h3 block per exercise, numbered in order. The code/ subfolder
+     number matches the exercise number; the folder is created when the
+     exercise is started. -->
+<h3 id="exercise-1">Exercise 1: {{Short title}}</h3>
+<p>{{Problem statement: the goal, the inputs, the expected output, any constraints.}}</p>
+<p><strong>Practices:</strong> {{the concept this exercise applies in context}}.</p>
+<p><strong>Practice code:</strong> <a href="code/01-{{slug}}/">code/01-{{slug}}/</a></p>
+
+<h3 id="exercise-2">Exercise 2: {{Short title}}</h3>
+<p>{{Problem statement.}}</p>
+<p><strong>Practices:</strong> {{the concept this exercise applies in context}}.</p>
+<p><strong>Practice code:</strong> <a href="code/02-{{slug}}/">code/02-{{slug}}/</a></p>
+
+<!-- OPTIONAL guidance on working the set — hint discipline, common pitfalls.
+<h2 id="when-stuck" class="unnumbered">When stuck</h2>
+<p>{{How to ask for help without spoiling the exercise.}}</p>
+-->
+
+<div class="tags">
+  <a href="#" class="tag">{{tag}}</a>
+</div>
+
+<aside class="see-also">
+  <h3>See also</h3>
+  <ul>
+    <li><a href="#" data-preview-type="{{Type}}" data-preview-title="{{Title}}" data-preview-desc="{{Description}}">{{Link text}}</a></li>
+  </ul>
+</aside>
+
+</article>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script>
+  Prism.plugins.autoloader.languages_path = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/';
+  Prism.highlightAll();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true}
+    ],
+    throwOnError: false
+  });"></script>
+<script src="../../../assets/memexis.js"></script>
+
+</body>
+</html>
