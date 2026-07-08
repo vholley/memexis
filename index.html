@@ -14,11 +14,25 @@
   <link rel="stylesheet" href="assets/prism-vellum.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 </head>
-<body>
+<body data-backdrop="random">
 <article class="page">
 
 <nav class="breadcrumb">
   <span class="current">Memexis</span>
+</nav>
+
+<!-- System panel: rendered inside the slide-over panel behind the corner glyph. -->
+<div class="readout">
+  <span class="readout-live">signal stable</span>
+  <span>clock <span data-clock></span></span>
+  <span>rev 01</span>
+</div>
+
+<nav class="node-nav" data-hub="memexis">
+  <a href="#courses">courses</a>
+  <a href="#notes">notes</a>
+  <a href="#resources">resources</a>
+  <a href="#projects">projects</a>
 </nav>
 
 <div class="page-eyebrow">Wiki</div>

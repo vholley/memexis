@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theme demo — Memexis SHRINE</title>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/prism-vellum.css">
+</head>
+<body data-backdrop="random">
+<article class="page">
+
+<nav class="breadcrumb">
+  <a href="#">notes</a>
+  <span class="breadcrumb-sep">/</span>
+  <a href="#">systems</a>
+  <span class="breadcrumb-sep">/</span>
+  <span class="current">theme demo</span>
+</nav>
+
+<div class="readout">
+  <span class="readout-live">signal stable</span>
+  <span>clock <span data-clock></span></span>
+  <span>rev 01</span>
+</div>
+
+<nav class="node-nav" data-backlinks="6" data-outlinks="4">
+  <a href="#inline">gödel</a>
+  <a href="#inline">recursion</a>
+  <a href="#inline">fixed points</a>
+  <a href="#inline">self-reference</a>
+</nav>
+
+<div class="page-eyebrow">Study note · Theme demo</div>
+
+<h1>Every component, reskinned</h1>
+
+<div class="meta-strip">
+  <span>Updated 2026-07-07</span>
+  <span>Course: none</span>
+</div>
+
+<p>This page exercises the full Memexis component contract under the SHRINE theme. The markup is identical to what the wiki agent already writes; only the three shared assets changed. Toggle the theme from the readout strip above — the choice persists.</p>
+
+<h2 id="inline">Inline components</h2>
+<p>A <dfn data-def="Coordination through traces left in the environment. The mound is the message board.">stigmergic</dfn> glossary term, a <mark>marked key phrase</mark>, inline <code>code()</code>, and a link with a
+<a href="#" data-preview-type="Note" data-preview-title="Phase transitions" data-preview-desc="Small parameter change, discontinuous macro behavior. Water at 99° vs 101°.">hover preview card</a>.
+Body text stays gray and fully legible; accents are reserved for interactive elements.</p>
+
+<div class="callout warning">
+  <span class="callout-label">Warning</span>
+  <p>Callouts keep their four types. Warning maps to magenta, note to cyan, tip and info to grays.</p>
+</div>
+
+<h2 id="code">Code and data</h2>
+<pre data-lang="python"><code class="language-python"># mean reign length, crisis vs principate
+crisis = [r for r in reigns if 235 <= r.start < 284]
+print(sum(r.years for r in crisis) / len(crisis))</code></pre>
+
+<div class="table-wrap">
+  <table class="sortable">
+    <thead>
+      <tr><th>Note</th><th>Topic</th><th>Links</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>emergence &amp; self-organization</td><td>systems</td><td>5</td></tr>
+      <tr><td>cellular automata — rule space</td><td>compute</td><td>2</td></tr>
+      <tr><td>proto-indo-european sound shifts</td><td>language</td><td>3</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="cards">Cards, status, progress</h2>
+<div class="note-cards">
+  <a class="note-card" href="#">
+    <span class="note-number">01</span>
+    <span class="note-content">
+      <span class="note-badge">Study note</span>
+      <span class="note-title">Vectors &amp; spans</span>
+      <span class="note-desc">Linear combinations, span, independence.</span>
+      <span class="note-meta"><span class="status status-complete">Complete</span></span>
+    </span>
+  </a>
+  <a class="note-card" href="#">
+    <span class="note-number">02</span>
+    <span class="note-content">
+      <span class="note-badge">Study note</span>
+      <span class="note-title">Eigenvalues</span>
+      <span class="note-desc">Spectral decomposition and what it buys.</span>
+      <span class="note-meta"><span class="status status-in-progress">In progress</span></span>
+    </span>
+  </a>
+</div>
+
+<div class="progress">
+  <div class="progress-track"><div class="progress-fill" style="width: 50%"></div></div>
+  <div class="progress-label">2 of 4 complete</div>
+</div>
+
+<h2 id="exercises">Exercises — cipher answers</h2>
+<p>Answers churn as glyph noise until you hover the text itself; leaving reseals them.</p>
+<p><strong>E1.</strong> If A is symmetric, what is special about its eigenvectors?<br>
+<span class="cipher">They can be chosen orthonormal — the spectral theorem.</span></p>
+<p><strong>E2.</strong> Express det(A) in terms of the eigenvalues.<br>
+<span class="cipher">The product of the eigenvalues (with multiplicity).</span></p>
+
+<h2 id="decay" data-integrity="38">This header is decaying</h2>
+<p>The <code>data-integrity="38"</code> attribute corrupts the header glyphs — hover it to read the true text. Headers only, used sparingly; body prose never decays.</p>
+
+<aside class="see-also">
+  <h3>See also</h3>
+  <ul>
+    <li><a href="#" data-preview-type="Resource" data-preview-title="The tetrarchy" data-preview-desc="Rule of four: two augusti, two caesars, 293 CE.">The tetrarchy</a></li>
+    <li><a href="#">Cellular automata — rule space</a></li>
+  </ul>
+</aside>
+
+<div class="tags">
+  <a href="#" class="tag">systems</a>
+  <a href="#" class="tag">demo</a>
+</div>
+
+<nav class="page-nav">
+  <a href="#" class="prev">
+    <span class="nav-label">&larr; Previous</span>
+    <span class="nav-title">Severan dynasty and the soldier's wage</span>
+  </a>
+  <a href="#" class="next">
+    <span class="nav-label">Next &rarr;</span>
+    <span class="nav-title">Diocletian: reform as system reboot</span>
+  </a>
+</nav>
+
+</article>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script>
+  Prism.plugins.autoloader.languages_path = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/';
+  Prism.highlightAll();
+</script>
+<script src="assets/memexis.js"></script>
+
+</body>
+</html>
