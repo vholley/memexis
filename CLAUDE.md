@@ -118,7 +118,7 @@ Internal links carry `data-preview-type`, `data-preview-title`, and `data-previe
 
 Markup for the building blocks.
 
-**Page scaffold.** Every page has, in order: a `<nav class="breadcrumb">`, a `<div class="page-eyebrow">`, an `<h1>`, and a `<div class="meta-strip">` of `<span>` items. The whole page body is one `<article class="page">`. A study note's meta strip carries a single `Updated {date}` span: no read-time estimate and no source count.
+**Page scaffold.** Every page has, in order: a `<nav class="breadcrumb">`, a `<div class="readout">` strip, a `<nav class="node-nav">` map, a `<div class="page-eyebrow">`, an `<h1>`, and a `<div class="meta-strip">` of `<span>` items. On study notes and module READMEs a `<nav class="page-nav-top">` sits between the node-nav and the page-eyebrow. The whole page body is one `<article class="page">`, and the `<body>` carries `data-backdrop`. A study note's meta strip carries a single `Updated {date}` span: no read-time estimate and no source count. The `readout` and `node-nav` are part of the SHRINE theme; see [The SHRINE theme](#the-shrine-theme).
 
 **Callouts.** Four variants: `note`, `tip`, `warning`, `info`.
 
@@ -235,6 +235,108 @@ A static visualization is inline SVG. An interactive chart may load a visualizat
 Custom SVG and widgets use the CSS custom properties from `base.css` for color, type, and spacing, so they match the theme. Do not hard-code values the palette already names.
 
 Enrichment earns its place by making a concept clearer or faster to grasp. Study notes, notes, resources, exercises, and subprojects are where it belongs; course and module READMEs stay lean indexes.
+
+Lean on the inline components, not just the big ones. A page written at practitioner depth should routinely reach for: a `<dfn data-def="…">` tooltip the first time it uses a term worth pinning down inline; `<mark>` on the key phrase a section introduces (and `<strong>` for stress — they are not interchangeable); and a `callout` where a point deserves to break out of the prose — `note`/`info` for an aside, `tip` for a recommended practice, `warning` for a trap (traps live inline next to their material, per Gotchas and traps). These cost little and make a page read as a designed reference rather than a wall of text. Use them where they genuinely help; do not sprinkle them so thickly that everything is marked and nothing stands out.
+
+## The SHRINE theme
+
+The wiki wears a corru.observer-inspired reskin: a dark pointillist base (gray/black primary), cyan and magenta as the only accents, Silkscreen pixel headers, IBM Plex Mono body. It is delivered entirely through the three shared assets — same filenames, same class contract. Every existing class and behavior renders unchanged under the skin; the theme is additive. The conventions below are the theme's own markup, which every page carries or may use.
+
+Semantic color mapping: cyan = interactive / complete / glossary, magenta = emphasis / warning / in-progress, grays = everything else. Custom SVG and widgets draw from the palette tokens (see the palette table below), never hard-coded values.
+
+### System panel
+
+A ring-and-dot glyph, fixed in the page's top-right corner, opens a slide-over panel on the right (CRT flicker-in). The panel holds the readout info (signal, live clock, rev), the theme toggle, and the linked-nodes map. Esc or the ✕ closes it. The glyph and panel are injected automatically by `memexis.js`; a page supplies only the `.readout` strip and the `nav.node-nav`, both of which are invisible in place and render inside the panel.
+
+The `.readout` strip sits directly after the breadcrumb:
+
+```
+<div class="readout">
+  <span class="readout-live">signal stable</span>
+  <span>clock <span data-clock></span></span>
+  <span>rev 01</span>
+</div>
+```
+
+`[data-clock]` ticks live. `rev` is a plain revision counter; use `rev 01` unless a page tracks its own.
+
+### Node-map nav
+
+The node map sits directly after the `.readout` strip. It renders inside the system panel as a mini node map — this page at the hub, each link a connected node — using real anchors that navigate.
+
+```
+<nav class="node-nav" data-backlinks="6" data-outlinks="4">
+  <a href="godel.html">gödel</a>
+  <a href="recursion.html">recursion</a>
+  <!-- up to 6 links -->
+</nav>
+```
+
+Populate the links from the page's `related` metadata: each becomes one node, `href` is the related path with `.html` appended, and the label is the short lowercase form of the target's `<h1>`. Cap at six links. `data-outlinks` is the number of node links; `data-backlinks` is the number of other pages whose `related` lists this page; both fill the panel's footer readout. `data-hub` overrides the hub label (the index uses `data-hub="memexis"`).
+
+### Random page backdrop
+
+`data-backdrop` on the `<body>` injects a fixed texture layer (stipple-shrine, fractal-void, or marble-warp) behind the page, under a theme-aware legibility veil that adapts when the theme toggles.
+
+```
+<body data-backdrop>            <!-- stable pick per page (hash of the path) -->
+<body data-backdrop="random">   <!-- new draw on every load -->
+<body data-backdrop="shrine">   <!-- pinned: shrine | void | marble -->
+```
+
+Convention: put bare `data-backdrop` on every content page, so each page keeps a stable backdrop; use `random` only where surprise is wanted (the index). This is the only place imagery appears in the wiki — there are no header or banner images. Do not place image banners at the top of pages; atmosphere comes from the backdrop alone.
+
+### Cipher answers
+
+```
+<span class="cipher">The answer text.</span>
+```
+
+Renders as churning glyph noise; hovering the text decrypts it instantly, and leaving reseals it. Keyboard-focusable; screen readers get the plain text. Use only to hide quiz or exercise answers — never for prose.
+
+**Self-check quiz.** Study notes and notes carry a short quiz near the end, one numbered `<h2 id="quiz">Quiz</h2>` placed just before the Sources footer. Three to six questions that check the note's key ideas; each answer is hidden in a `.cipher` span the reader hovers to reveal, so the page doubles as active recall.
+
+```
+<h2 id="quiz">Quiz</h2>
+<p><strong>Q1.</strong> Question text?<br>
+<span class="cipher">The answer.</span></p>
+<p><strong>Q2.</strong> Question text?<br>
+<span class="cipher">The answer.</span></p>
+```
+
+Add this only going forward — new study notes and notes get a quiz; do not retrofit the existing pages for now. Exercise pages are unaffected: they keep their own problem-set structure and, per the exercise workflow, still show no worked solutions.
+
+### Header integrity decay
+
+```
+<h2 id="lost-section" data-integrity="38">Section title</h2>
+```
+
+`data-integrity` is 0–100; lower means more corrupted glyphs. Hovering restores the true text. Headers only — body text must always stay legible.
+
+Two uses, both sparing. It can mark a stub or orphan (roughly 60 for a draft, 30 for a known-broken section, ~40 for a known stub). It can also be pure atmosphere: on the order of one decayed header every few pages, on a single randomly chosen non-critical `<h2>`/`<h3>`, so the wiki feels intermittently corrupted rather than uniformly clean. Keep it rare — more than one decayed header on a page, or a decayed header on most pages, turns the effect into noise and hurts scannability. Never decay a section heading a reader needs to navigate by (Sources, the first heading, a heading linked from elsewhere).
+
+### Typewriter intro
+
+```
+<span data-typewriter>personal study archive online. awaiting input</span>
+```
+
+Types on load and leaves a blinking caret. Index only.
+
+### Kill switch and reduced motion
+
+`<html data-effects="off">` disables scanlines, the `h1` glitch flicker, and the glyph, header-bar, and node-panel animations. `prefers-reduced-motion` disables all churn and typing automatically.
+
+### Palette reference
+
+| Role | Dark (default) | Light |
+|------|----------------|-------|
+| Background | `#050505` | `#f4f3f5` |
+| Body text | `#c8c8cc` | `#2a2a2e` |
+| Bright text | `#f0f0f2` | `#0a0a0b` |
+| Cyan accent | `#35e0e8` (ink: same) | ink `#0a8a90` |
+| Magenta accent | `#e03ed8` (ink: `#f2a3ea`) | ink `#a01a98` |
 
 ## Gotchas and traps
 

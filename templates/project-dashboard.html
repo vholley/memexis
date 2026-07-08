@@ -16,7 +16,7 @@ memexis:
   <link rel="stylesheet" href="../../../assets/prism-vellum.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 </head>
-<body>
+<body data-backdrop>
 <!-- Canonical location: projects/{topic}/{project}/dashboard.html. The
      ../../../ asset paths assume that depth; adjust if it lives elsewhere.
      The dashboard is a snapshot; it displays the project's status/due (owned
@@ -33,6 +33,21 @@ memexis:
   <a href="README.html">{{PROJECT_NAME}}</a>
   <span class="breadcrumb-sep">/</span>
   <span class="current">Dashboard</span>
+</nav>
+
+<!-- System panel: the readout lines and the linked-nodes map render inside
+     the slide-over panel behind the corner glyph (assets/memexis.js). -->
+<div class="readout">
+  <span class="readout-live">signal stable</span>
+  <span>clock <span data-clock></span></span>
+  <span>rev {{NN}}</span>
+</div>
+
+<nav class="node-nav" data-backlinks="{{N}}" data-outlinks="{{N}}">
+  <a href="{{RELATED_PATH}}">{{Related page title}}</a>
+  <a href="{{RELATED_PATH}}">{{Related page title}}</a>
+  <a href="{{RELATED_PATH}}">{{Related page title}}</a>
+  <!-- up to 6 links; each becomes a node in the panel's node map -->
 </nav>
 
 <div class="page-eyebrow">Project · {{TOPIC}}</div>
